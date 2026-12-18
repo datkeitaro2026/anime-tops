@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Top 100 Anime Openings of 2026 · Song List</title>
+<meta name="description" content="Full song list from My Top 100 Anime Openings of 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<style>
+  /* =====================================================
+     CONFIGURACIÓN VISUAL: cambia estos colores si quieres
+     ===================================================== */
+  :root {
+    --bg: #0d0b14;
+    --bg-2: #151222;
+    --card: rgba(255, 255, 255, 0.035);
+    --card-hover: rgba(255, 255, 255, 0.07);
+    --border: rgba(255, 255, 255, 0.08);
+    --text: #f1eef8;
+    --muted: #9b94b3;
+    --accent: #ff5c8a;
+    --accent-2: #8b7bff;
+    --radius: 14px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  /* Evita el scroll horizontal (la franja fija de arriba es más ancha que la pantalla) */
+  html, body { overflow-x: hidden; overflow-x: clip; }
+
+  body {
+    font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Brillos de fondo */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(600px circle at 10% -10%, rgba(255, 92, 138, 0.16), transparent 60%),
+      radial-gradient(700px circle at 100% 10%, rgba(139, 123, 255, 0.14), transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 56px 20px 40px;
+  }
+
+  /* ---------- Encabezado ---------- */
+  header { text-align: center; margin-bottom: 36px; }
+
+  .eyebrow {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: rgba(255, 92, 138, 0.1);
+    border: 1px solid rgba(255, 92, 138, 0.25);
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin-bottom: 18px;
+  }
+
+  h1 {
+    font-size: clamp(1.9rem, 5.2vw, 2.75rem);
+    text-wrap: balance;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    background: linear-gradient(100deg, #fff 30%, #ffc2d4 65%, #c9c0ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+
+  .channel {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 18px;
+    padding: 5px 16px 5px 5px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .channel b { color: var(--text); font-weight: 600; }
+  .channel img {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1.5px solid rgba(139, 123, 255, 0.55);
+  }
+  .channel.no-avatar { padding-left: 16px; }
+  a.channel[href]:hover { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.16); }
+
+  /* ---------- Controles ---------- */
+  .controls {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    display: flex;
+    gap: 10px;
+    padding: 12px 0;
+    margin-bottom: 8px;
+  }
+
+  /* Franja translúcida solo cuando los controles quedan fijos arriba al hacer scroll */
+  .controls::before {
+    content: "";
+    position: absolute;
+    inset: 0 -100vw;
+    background: rgba(13, 11, 20, 0.86);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    opacity: 0;
+    transition: opacity 0.2s;
+    z-index: -1;
+  }
+  .controls.stuck::before { opacity: 1; }
+
+  .search {
+    flex: 1;
+    position: relative;
+  }
+
+  .search svg {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 18px;
+    color: var(--muted);
+    pointer-events: none;
+  }
+
+  .search input, .select select {
+    width: 100%;
+    font: inherit;
+    font-size: 0.98rem;
+    color: var(--text);
+    background: var(--bg-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 13px 14px 13px 44px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .search input::placeholder { color: #6f6889; }
+
+  .search input:focus, .select select:focus {
+    border-color: rgba(255, 92, 138, 0.55);
+    box-shadow: 0 0 0 4px rgba(255, 92, 138, 0.12);
+  }
+
+  .clear {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--muted);
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 15px;
+    line-height: 1;
+    display: none;
+  }
+  .clear.show { display: block; }
+  .clear:hover { color: var(--text); background: rgba(255, 255, 255, 0.14); }
+
+  .select { position: relative; min-width: 190px; }
+
+  .select select {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-left: 16px;
+    padding-right: 40px;
+    cursor: pointer;
+  }
+
+  .select select option { background: var(--bg-2); color: var(--text); }
+
+  .select::after {
+    content: "";
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    width: 8px;
+    height: 8px;
+    border-right: 2px solid var(--muted);
+    border-bottom: 2px solid var(--muted);
+    transform: translateY(-70%) rotate(45deg);
+    pointer-events: none;
+  }
+
+  .status {
+    font-size: 0.88rem;
+    color: var(--muted);
+    margin: 4px 2px 14px;
+  }
+  .status b { color: var(--text); font-weight: 600; }
+
+  /* ---------- Lista ---------- */
+  .letter {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--accent-2);
+    margin: 22px 4px 8px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .letter::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+
+  .item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    transition: background 0.18s, transform 0.18s, border-color 0.18s;
+    animation: fadeIn 0.35s ease both;
+  }
+
+  .item:hover {
+    background: var(--card-hover);
+    border-color: rgba(255, 255, 255, 0.14);
+    transform: translateX(3px);
+  }
+
+  .icon {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, rgba(255, 92, 138, 0.22), rgba(139, 123, 255, 0.22));
+    color: #ffd0de;
+  }
+  .icon svg { width: 18px; height: 18px; }
+
+  .info { min-width: 0; flex: 1; }
+
+  .anime {
+    font-weight: 600;
+    font-size: 1.02rem;
+    color: var(--text);
+    overflow-wrap: anywhere;
+  }
+
+  .song {
+    margin-top: 3px;
+    font-size: 0.92rem;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+  }
+  .song .title { color: #ffb3c9; font-weight: 500; }
+  .song .by { opacity: 0.7; margin: 0 4px; }
+  .song .artist { color: #c9c0ff; }
+
+  mark {
+    background: rgba(255, 92, 138, 0.28);
+    color: inherit;
+    border-radius: 3px;
+    padding: 0 1px;
+  }
+
+  .empty, .error {
+    text-align: center;
+    color: var(--muted);
+    padding: 60px 20px;
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+  }
+  .error { color: #ff9bb5; }
+
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  @media (max-width: 560px) {
+    .wrap { padding-top: 36px; }
+    .controls { flex-direction: column; }
+    .select { min-width: 0; }
+    .item { padding: 12px 14px; gap: 12px; }
+    .icon { width: 34px; height: 34px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .item { animation: none; transition: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="eyebrow" id="eyebrow">Song List</span>
+    <h1 id="title">My Top 100 Anime Openings of 2026</h1>
+    <a class="channel" id="channel" target="_blank" rel="noopener">
+      <img id="avatar" alt="" width="34" height="34">
+      <span>by <b id="channelName">Keitaro</b></span>
+    </a>
+  </header>
+
+  <div id="sentinel"></div>
+  <div class="controls" id="controls">
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="text" placeholder="Search anime, song or artist…" autocomplete="off" aria-label="Search">
+      <button class="clear" id="clear" aria-label="Clear search">×</button>
+    </div>
+    <div class="select">
+      <select id="season" aria-label="Filter by season">
+        <option value="">All seasons</option>
+      </select>
+    </div>
+  </div>
+
+  <p class="status" id="status">Loading…</p>
+  <div id="results"></div>
+</div>
+
+<script>
+/* =====================================================
+   CONFIGURACIÓN: lo único que cambiarías entre videos
+   ===================================================== */
+const CONFIG = {
+  excel: "data.xlsx",                       // nombre del Excel en esta misma carpeta
+  title: "My Top 100 Anime Openings of 2026", // título grande de la página
+  eyebrow: "Song List",                       // etiqueta pequeña encima del título
+  channel: "Keitaro",                         // nombre del canal (debajo del título)
+  avatar: "../assets/avatar.jpg",             // foto del canal; pon "" para no mostrarla
+  channelUrl: ""                              // link a tu canal de YouTube (opcional)
+};
+
+/* ===================================================== */
+
+const $ = (id) => document.getElementById(id);
+let SONGS = [];
+
+const norm = (s) => String(s ?? "")
+  .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+  .toLowerCase().replace(/\s+/g, " ").trim();
+
+const escapeHtml = (s) => String(s)
+  .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+/* Separa '"SATISFY" by Re:name' en canción y artista */
+function splitSong(raw) {
+  const text = String(raw ?? "").trim();
+  const m = text.match(/^["“](.*)["”]\s+by\s+(.+)$/i);
+  if (m) return { title: m[1].trim(), artist: m[2].trim() };
+  const i = text.toLowerCase().lastIndexOf(" by ");
+  if (i > 0) return { title: text.slice(0, i).replace(/^["“]|["”]$/g, "").trim(), artist: text.slice(i + 4).trim() };
+  return { title: text.replace(/^["“]|["”]$/g, ""), artist: "" };
+}
+
+/* Para ordenar: ignora comillas o signos al inicio ("Kimi wo..." va en la K) */
+const sortKey = (s) => norm(s).replace(/^[^a-z0-9]+/, "");
+
+const keyOf = (anime, song) => norm(anime) + "||" + norm(song);
+const isHeader = (row) => norm(row?.[0]) === "anime";
+
+/* Lee el Excel: hoja 1 = top, demás hojas = temporadas */
+function parseWorkbook(wb) {
+  const [topName, ...seasonNames] = wb.SheetNames;
+  const rows = (name) => XLSX.utils.sheet_to_json(wb.Sheets[name], { header: 1, blankrows: false });
+
+  const seasonOf = new Map();
+  for (const name of seasonNames) {
+    for (const r of rows(name)) {
+      if (isHeader(r) || !r[0]) continue;
+      seasonOf.set(keyOf(r[0], r[1]), name.trim());
+    }
+  }
+
+  const songs = [];
+  for (const r of rows(topName)) {
+    if (isHeader(r) || !r[0]) continue;
+    const { title, artist } = splitSong(r[1]);
+    const season = seasonOf.get(keyOf(r[0], r[1])) || (r[3] ? String(r[3]).trim() : "");
+    songs.push({
+      anime: String(r[0]).trim(), title, artist, season,
+      search: norm(`${r[0]} ${title} ${artist}`)
+    });
+  }
+
+  songs.sort((a, b) => sortKey(a.anime).localeCompare(sortKey(b.anime), "en", { numeric: true })
+    || a.title.localeCompare(b.title, "en", { sensitivity: "base" }));
+  return { songs, seasons: seasonNames.map((s) => s.trim()) };
+}
+
+function buildSeasonFilter(seasons) {
+  const sel = $("season");
+  for (const s of seasons) {
+    const n = SONGS.filter((x) => x.season === s).length;
+    if (!n) continue;
+    const opt = document.createElement("option");
+    opt.value = s;
+    opt.textContent = `${s} (${n})`;
+    sel.appendChild(opt);
+  }
+  const noSeason = SONGS.filter((x) => !x.season).length;
+  if (noSeason) console.warn(`${noSeason} songs were not found in any season sheet.`);
+}
+
+/* Resalta coincidencias sin romper los acentos */
+function highlight(text, query) {
+  if (!query) return escapeHtml(text);
+  const chars = [...String(text)];
+  const folded = chars.map((c) => c.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase());
+  const flat = folded.join("");
+  const idx = flat.indexOf(query);
+  if (idx < 0) return escapeHtml(text);
+  let pos = 0, start = -1, end = chars.length;
+  for (let k = 0; k < chars.length; k++) {
+    if (start < 0 && pos >= idx) start = k;
+    pos += folded[k].length;
+    if (start >= 0 && pos >= idx + query.length) { end = k + 1; break; }
+  }
+  return escapeHtml(chars.slice(0, start).join("")) + "<mark>" +
+         escapeHtml(chars.slice(start, end).join("")) + "</mark>" +
+         escapeHtml(chars.slice(end).join(""));
+}
+
+const NOTE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>';
+
+function initialOf(s) {
+  const c = sortKey(s).charAt(0).toUpperCase();
+  return /[A-Z]/.test(c) ? c : "#";
+}
+
+function render() {
+  const q = norm($("q").value);
+  const season = $("season").value;
+  $("clear").classList.toggle("show", q.length > 0);
+
+  const list = SONGS.filter((s) => (!season || s.season === season) && (!q || s.search.includes(q)));
+
+  $("status").innerHTML = list.length === SONGS.length
+    ? `<b>${SONGS.length}</b> songs`
+    : `Showing <b>${list.length}</b> of ${SONGS.length} songs`;
+
+  if (!list.length) {
+    $("results").innerHTML = `<div class="empty">No songs found for “${escapeHtml($("q").value)}”.</div>`;
+    return;
+  }
+
+  let html = "", current = null, open = false;
+  list.forEach((s, i) => {
+    const letter = initialOf(s.anime);
+    if (letter !== current) {
+      if (open) html += "</ul>";
+      html += `<div class="letter">${letter}</div><ul class="list">`;
+      current = letter; open = true;
+    }
+    html += `<li class="item" style="animation-delay:${Math.min(i, 20) * 15}ms">
+      <div class="icon">${NOTE_ICON}</div>
+      <div class="info">
+        <div class="anime">${highlight(s.anime, q)}</div>
+        <div class="song"><span class="title">${highlight(s.title, q)}</span>${
+          s.artist ? `<span class="by">by</span><span class="artist">${highlight(s.artist, q)}</span>` : ""}</div>
+      </div>
+    </li>`;
+  });
+  if (open) html += "</ul>";
+  $("results").innerHTML = html;
+}
+
+async function init() {
+  document.title = `${CONFIG.title} · ${CONFIG.eyebrow}`;
+  $("title").textContent = CONFIG.title;
+  $("eyebrow").textContent = CONFIG.eyebrow;
+  $("channelName").textContent = CONFIG.channel;
+  if (CONFIG.channelUrl) $("channel").href = CONFIG.channelUrl;
+  if (CONFIG.avatar) {
+    $("avatar").src = CONFIG.avatar;
+    $("avatar").onerror = () => { $("avatar").remove(); $("channel").classList.add("no-avatar"); };
+  } else {
+    $("avatar").remove(); $("channel").classList.add("no-avatar");
+  }
+
+  try {
+    const res = await fetch(CONFIG.excel, { cache: "no-cache" });
+    if (!res.ok) throw new Error(`Could not load ${CONFIG.excel} (${res.status})`);
+    const wb = XLSX.read(await res.arrayBuffer(), { type: "array" });
+    const { songs, seasons } = parseWorkbook(wb);
+    SONGS = songs;
+    buildSeasonFilter(seasons);
+    render();
+  } catch (err) {
+    console.error(err);
+    $("status").textContent = "";
+    $("results").innerHTML = `<div class="error">Could not load the list. ${escapeHtml(err.message)}</div>`;
+  }
+
+  new IntersectionObserver(([e]) => $("controls").classList.toggle("stuck", !e.isIntersecting))
+    .observe($("sentinel"));
+
+  let t;
+  $("q").addEventListener("input", () => { clearTimeout(t); t = setTimeout(render, 80); });
+  $("season").addEventListener("change", render);
+  $("clear").addEventListener("click", () => { $("q").value = ""; $("q").focus(); render(); });
+}
+
+init();
+</script>
+</body>
+</html>
