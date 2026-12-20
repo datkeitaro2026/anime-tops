@@ -10,9 +10,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <style>
-  /* =====================================================
-     CONFIGURACIÓN VISUAL: cambia estos colores si quieres
-     ===================================================== */
   :root {
     --bg: #0d0b14;
     --bg-2: #151222;
@@ -28,7 +25,6 @@
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
-  /* Evita el scroll horizontal (la franja fija de arriba es más ancha que la pantalla) */
   html, body { overflow-x: hidden; overflow-x: clip; }
 
   body {
@@ -40,7 +36,6 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  /* Brillos de fondo */
   body::before {
     content: "";
     position: fixed;
@@ -60,7 +55,6 @@
     padding: 56px 20px 40px;
   }
 
-  /* ---------- Encabezado ---------- */
   header { text-align: center; margin-bottom: 36px; }
 
   .eyebrow {
@@ -115,7 +109,6 @@
   .channel.no-avatar { padding-left: 16px; }
   a.channel[href]:hover { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.16); }
 
-  /* ---------- Controles ---------- */
   .controls {
     position: sticky;
     top: 0;
@@ -126,7 +119,6 @@
     margin-bottom: 8px;
   }
 
-  /* Franja translúcida solo cuando los controles quedan fijos arriba al hacer scroll */
   .controls::before {
     content: "";
     position: absolute;
@@ -362,19 +354,15 @@
 </div>
 
 <script>
-/* =====================================================
-   CONFIGURACIÓN: lo único que cambiarías entre videos
-   ===================================================== */
 const CONFIG = {
-  excel: "data.xlsx",                       // nombre del Excel en esta misma carpeta
-  title: "My Top 100 Anime Openings of 2026", // título grande de la página
-  eyebrow: "Song List",                       // etiqueta pequeña encima del título
-  channel: "Keitaro",                         // nombre del canal (debajo del título)
-  avatar: "../assets/avatar.jpg",             // foto del canal; pon "" para no mostrarla
-  channelUrl: ""                              // link a tu canal de YouTube (opcional)
+  excel: "data.xlsx",
+  title: "My Top 100 Anime Openings of 2026",
+  eyebrow: "Song List",
+  channel: "Keitaro",
+  avatar: "../assets/avatar.jpg",
+  channelUrl: ""
 };
 
-/* ===================================================== */
 
 const $ = (id) => document.getElementById(id);
 let SONGS = [];
@@ -386,7 +374,6 @@ const norm = (s) => String(s ?? "")
 const escapeHtml = (s) => String(s)
   .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-/* Separa '"SATISFY" by Re:name' en canción y artista */
 function splitSong(raw) {
   const text = String(raw ?? "").trim();
   const m = text.match(/^["“](.*)["”]\s+by\s+(.+)$/i);
@@ -396,13 +383,11 @@ function splitSong(raw) {
   return { title: text.replace(/^["“]|["”]$/g, ""), artist: "" };
 }
 
-/* Para ordenar: ignora comillas o signos al inicio ("Kimi wo..." va en la K) */
 const sortKey = (s) => norm(s).replace(/^[^a-z0-9]+/, "");
 
 const keyOf = (anime, song) => norm(anime) + "||" + norm(song);
 const isHeader = (row) => norm(row?.[0]) === "anime";
 
-/* Lee el Excel: hoja 1 = top, demás hojas = temporadas */
 function parseWorkbook(wb) {
   const [topName, ...seasonNames] = wb.SheetNames;
   const rows = (name) => XLSX.utils.sheet_to_json(wb.Sheets[name], { header: 1, blankrows: false });
@@ -445,7 +430,6 @@ function buildSeasonFilter(seasons) {
   if (noSeason) console.warn(`${noSeason} songs were not found in any season sheet.`);
 }
 
-/* Resalta coincidencias sin romper los acentos */
 function highlight(text, query) {
   if (!query) return escapeHtml(text);
   const chars = [...String(text)];
